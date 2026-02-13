@@ -84,5 +84,7 @@ public class Main {
                 System.out.printf("You successfully withdraw %.2f EGP\n", enteredAmount);
             }
         }
+        //Closing Scanner
+        input.close();
     }
 }
