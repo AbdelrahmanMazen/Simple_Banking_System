@@ -12,7 +12,7 @@ public class Main {
         double newAmount = balance - enteredAmount;
         //checking for loans
         if (newAmount < 0) {
-            System.out.printf("The Bank Owes You %.2f EGP Please Pay in a due of 30 days!🥲\n", newAmount);
+            System.out.printf("You owe the bank %.2f EGP Please Pay in a due of 30 days!🥲\n", newAmount);
         }
         return newAmount;
     }
