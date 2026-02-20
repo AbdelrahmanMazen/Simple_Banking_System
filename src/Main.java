@@ -20,7 +20,7 @@ public class Main {
         System.out.print("UserName: ");
         String username = input.next();
         account.details(username);
-        System.out.printf("Hello %s!\n", username);
+        System.out.printf("Hello %s!\n", account.name);
 
         //while loop to keep the app running
         while (choice != 5) {
