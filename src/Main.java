@@ -1,34 +1,9 @@
 import java.util.Scanner;
 public class Main {
-    //Deposit function
-    public static double deposit(double balance, double enteredAmount) {
-        //performing operations
-        return balance + enteredAmount;
-    }
-
-    //Withdraw function
-    public static double withdraw(double balance, double enteredAmount) {
-        //performing operations
-        double newAmount = balance - enteredAmount;
-        //checking for loans
-        if (newAmount < 0) {
-            System.out.printf("You owe the bank %.2f EGP Please Pay in a due of 30 days!🥲\n", newAmount);
-        }
-        return newAmount;
-    }
-
-    //View balance function
-    public static void currentBalance(double balance) {
-        //printing given balance
-        System.out.println("===================================");
-        System.out.printf("Your current balance is: %.2f EGP\n",balance);
-        System.out.println("===================================");
-    }
-
-    //Main function
     public static void main(String[] args) {
-        //calling scanner
+        //calling Scanner & Account class
         Scanner input = new Scanner(System.in);
+        Account account = new Account();
         int choice = 0;
 
         //declaring Menu options
@@ -40,11 +15,11 @@ public class Main {
                     """;
 
         //initializing balance
-        double balance = 0;
 
         //app starting
         System.out.print("UserName: ");
         String username = input.next();
+        account.details(username);
         System.out.printf("Hello %s!\n", username);
 
         //while loop to keep the app running
@@ -66,21 +41,22 @@ public class Main {
 
             }
 
+            double enteredAmount;
             //choices logic
             if (choice == 1){
-                currentBalance(balance);
+                account.currentBalance();
             }
 
             if (choice == 2) {
                 System.out.print("Enter the amount to deposit: ");
-                double enteredAmount = input.nextDouble();
-                balance = deposit(balance, enteredAmount);
-                System.out.printf("You successfully deposited %.2f EGP\n", enteredAmount);
+                enteredAmount = input.nextDouble();
+               account.deposit(enteredAmount);
+                System.out.printf("You successfully deposited %.2f EGP\n", account.balance);
             }
             if (choice == 3) {
                 System.out.print("Enter the amount to withdraw: ");
-                double enteredAmount = input.nextDouble();
-                balance = withdraw(balance, enteredAmount);
+                enteredAmount = input.nextDouble();
+                account.withdraw(enteredAmount);
                 System.out.printf("You successfully withdraw %.2f EGP\n", enteredAmount);
             }
         }
